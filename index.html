@@ -13,50 +13,101 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;800&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root { --vh: 1vh; --brown:#5a3a1e; --coral:#ff7a3d; --coralDark:#c75420; }
+  :root { --vh:1vh; --brown:#5a3a1e; --coral:#ff7a3d; --coralDark:#c75420; --cream:#fff8ec; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { margin:0; height:100%; overflow:hidden; font-family:'Noto Sans Thai', sans-serif; color:var(--brown); }
+  input { font-family:inherit; font-size:16px; }
 
   .screen { position:fixed; inset:0; height:calc(var(--vh) * 100); display:flex; flex-direction:column;
-    align-items:center; justify-content:center; background:#fff3dc; background-image:url(assets/bg-splash.jpg);
-    background-size:cover; background-position:center; padding:16px; text-align:center; }
+    align-items:center; justify-content:center; padding:16px; text-align:center; }
   .screen.hidden { display:none; }
 
+  /* หน้าโลโก้ */
+  #s-splash { background:#fff3dc url(assets/bg-splash.jpg) center/cover no-repeat; }
   .logo { width:min(78vw,420px); height:auto; animation:float 3s ease-in-out infinite; filter:drop-shadow(0 10px 14px rgba(90,58,30,.25)); }
   @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
-
   .btn-play { margin-top:clamp(16px,4vh,40px); font-family:'Prompt',sans-serif; font-weight:800;
     font-size:clamp(18px,4vh,26px); color:#fff; background:var(--coral); border:0; cursor:pointer;
-    padding:14px 36px; border-radius:28px; box-shadow:0 8px 0 var(--coralDark), 0 14px 24px rgba(0,0,0,.2);
-    transition:transform .08s, box-shadow .08s; }
+    padding:14px 36px; border-radius:28px; box-shadow:0 8px 0 var(--coralDark), 0 14px 24px rgba(0,0,0,.2); }
   .btn-play:active { transform:translateY(6px); box-shadow:0 2px 0 var(--coralDark); }
-
   .loading { width:min(70vw,320px); margin-top:clamp(16px,4vh,40px); }
   .bar { height:18px; background:#fff; border-radius:999px; box-shadow:inset 0 2px 4px rgba(0,0,0,.15); overflow:hidden; border:3px solid #fff; }
-  .bar-fill { height:100%; width:0%; background:linear-gradient(90deg,#ffb020,#ffd34d); border-radius:999px;
-    transition:width 2.2s linear; }
+  .bar-fill { height:100%; width:0%; background:linear-gradient(90deg,#ffb020,#ffd34d); border-radius:999px; transition:width 2.2s linear; }
   .loading-text { margin-top:10px; font-weight:700; font-size:15px; }
-  .dots::after { content:''; animation:dots 1.2s steps(4,end) infinite; }
-  @keyframes dots { 0% { content:''; } 25% { content:'.'; } 50% { content:'..'; } 75% { content:'...'; } }
+
+  /* หน้าเข้าเล่น */
+  #s-login { background:#fff3dc url(assets/bg-play.jpg) center/cover no-repeat; justify-content:flex-start; }
+  .login-wrap { width:100%; max-width:440px; margin-top:auto; margin-bottom:auto; }
+  .login-card { background:rgba(255,250,240,.96); border-radius:28px; padding:clamp(16px,3vh,28px);
+    box-shadow:0 10px 0 #e6c28a, 0 18px 30px rgba(90,58,30,.25); text-align:left; }
+  .field { display:block; margin-bottom:clamp(10px,2vh,16px); }
+  .field-label { display:block; font-weight:700; font-size:15px; margin-bottom:6px; }
+  .field input { width:100%; border:0; border-radius:18px; padding:clamp(10px,1.8vh,14px) 16px;
+    background:#fff; box-shadow:inset 0 2px 6px rgba(0,0,0,.12); color:var(--brown); outline:none; }
+  .field input:focus { box-shadow:inset 0 2px 6px rgba(0,0,0,.12), 0 0 0 3px #ffb020; }
+  #inp-code { text-align:center; font-family:'Prompt',sans-serif; font-size:22px; letter-spacing:.3em; font-weight:700; }
+  .row { display:flex; gap:10px; }
+  .row input { flex:1; min-width:0; }
+  .btn-sec { font-family:'Prompt',sans-serif; font-weight:700; background:#fff; color:var(--brown); border:0; cursor:pointer;
+    padding:0 18px; border-radius:18px; box-shadow:0 5px 0 #e0b98a; white-space:nowrap; }
+  .btn-sec:active { transform:translateY(3px); box-shadow:0 2px 0 #e0b98a; }
+  .btn-open { width:100%; margin-top:clamp(8px,1.5vh,14px); font-family:'Prompt',sans-serif; font-weight:800;
+    font-size:clamp(18px,3.4vh,24px); color:#fff; background:var(--coral); border:0; cursor:pointer;
+    padding:clamp(12px,2vh,16px); border-radius:24px; box-shadow:0 7px 0 var(--coralDark), 0 12px 20px rgba(0,0,0,.18); }
+  .btn-open:active { transform:translateY(5px); box-shadow:0 2px 0 var(--coralDark); }
+  .btn-open:disabled { opacity:.5; }
+  #stu-pick { margin-top:8px; max-height:30vh; overflow:auto; display:flex; flex-direction:column; gap:6px; }
+  #stu-pick button { text-align:left; font-family:inherit; font-size:15px; background:#fff; border:0; cursor:pointer;
+    padding:10px 14px; border-radius:14px; box-shadow:0 3px 0 #e0b98a; color:var(--brown); }
+  #stu-selected { font-weight:700; margin:8px 0 0; min-height:1.4em; font-size:15px; color:#2e8b57; }
+  .msg { min-height:1.4em; margin:6px 0 0; text-align:center; font-size:14px; color:#b03a2e; font-weight:700; }
+  .link-btn { display:block; margin:12px auto 0; background:none; border:0; color:var(--brown); font-size:14px;
+    text-decoration:underline; cursor:pointer; font-family:inherit; }
 </style>
 </head>
 <body>
 
+<!-- ============ หน้าโลโก้ ============ -->
 <section id="s-splash" class="screen">
   <img class="logo" src="assets/logo.png" alt="Tiny Café Cashier" />
-
   <div id="splash-start">
     <button id="btn-play" class="btn-play">🎮 แตะเพื่อเข้าเกม</button>
   </div>
-
   <div id="splash-load" class="loading hidden">
     <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
-    <div class="loading-text">กำลังเตรียมร้าน<span class="dots"></span></div>
+    <div class="loading-text">กำลังเตรียมร้าน...</div>
+  </div>
+</section>
+
+<!-- ============ หน้าเข้าเล่น ============ -->
+<section id="s-login" class="screen hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <label class="field">
+        <span class="field-label">🏫 รหัสห้องเรียน (4 หลัก)</span>
+        <div class="row">
+          <input id="inp-code" inputmode="numeric" maxlength="4" placeholder="1234" />
+          <button id="btn-code" class="btn-sec">ตรวจรหัส</button>
+        </div>
+      </label>
+
+      <label class="field">
+        <span class="field-label">👤 ค้นหาชื่อ-นามสกุลของหนู/ผม</span>
+        <input id="inp-stu-search" placeholder="พิมพ์ชื่อหรือเลขที่" disabled />
+        <div id="stu-pick"></div>
+        <p id="stu-selected"></p>
+      </label>
+
+      <button id="btn-start" class="btn-open" disabled>🏪 เปิดร้านเลย!</button>
+      <p id="msg" class="msg"></p>
+    </div>
+
+    <button id="btn-teacher" class="link-btn">🧑‍🏫 ครูเข้าระบบ / สมัคร</button>
   </div>
 </section>
 
 <script>
-  // ปรับความสูงจริงทุกครั้งที่หมุนจอ/เปลี่ยนขนาด (แก้ปัญหาไอแพดและมือถือ)
+  // ---------- ความสูงจอ (แก้ไอแพดและมือถือ) ----------
   function fixViewport() {
     document.documentElement.style.setProperty('--vh', window.innerHeight * 0.01 + 'px');
   }
@@ -65,17 +116,80 @@
   window.addEventListener('orientationchange', () => setTimeout(fixViewport, 300));
 
   const $ = s => document.querySelector(s);
+  const show = id => {
+    document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
+    $('#' + id).classList.remove('hidden');
+  };
+  const msg = t => $('#msg').textContent = t;
 
-  // หน้าโลโก้: แตะแล้วโหลด ก่อนเข้าหน้าเข้าเล่น
+  // ---------- ข้อมูลทดสอบ (ระยะนี้ยังไม่เชื่อม Firebase) ----------
+  const DEMO = {
+    classes: [{ id:'c1', name:'ป.1/1', code:'1234' }],
+    students: [
+      { id:'s1', classId:'c1', no:1, name:'แพร' },
+      { id:'s2', classId:'c1', no:2, name:'บีม' },
+      { id:'s3', classId:'c1', no:3, name:'ฟ้า' }
+    ]
+  };
+  const S = { cls:null, stu:null };
+
+  // ---------- หน้าโลโก้ ----------
   $('#btn-play').addEventListener('click', () => {
     $('#splash-start').classList.add('hidden');
     $('#splash-load').classList.remove('hidden');
     requestAnimationFrame(() => $('#bar-fill').style.width = '100%');
-    setTimeout(() => {
-      // ระยะถัดไปจะเปลี่ยนเป็นหน้าเข้าเล่นตรงนี้
-      $('#splash-load .loading-text').textContent = 'พร้อมแล้ว! (หน้าเข้าเล่นจะมาในขั้นถัดไป)';
-    }, 2300);
+    setTimeout(() => show('s-login'), 2300);
   });
+
+  // ---------- ตรวจรหัสห้อง ----------
+  $('#btn-code').addEventListener('click', () => {
+    const code = $('#inp-code').value.trim();
+    const cls = DEMO.classes.find(c => c.code === code);
+    if (!cls) { S.cls = null; setStep(false); return msg('ไม่พบห้องนี้ ลองตรวจรหัสอีกครั้ง'); }
+    S.cls = cls; S.stu = null;
+    msg('');
+    $('#inp-stu-search').disabled = false;
+    $('#inp-stu-search').value = '';
+    renderPick();
+    setStep(true);
+  });
+  $('#inp-code').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btn-code').click(); });
+
+  // ---------- ค้นหาชื่อ / เลขที่ ----------
+  function renderPick() {
+    const q = $('#inp-stu-search').value.trim().toLowerCase();
+    const list = DEMO.students.filter(s => s.classId === S.cls.id)
+      .filter(s => !q || s.name.toLowerCase().includes(q) || String(s.no) === q)
+      .sort((a, b) => a.no - b.no);
+    const exact = list.find(s => String(s.no) === q);
+    const auto = exact || (list.length === 1 ? list[0] : null);
+    S.stu = auto || null;
+    $('#stu-selected').textContent = S.stu ? `✅ เลือกแล้ว: ${S.stu.no}. ${S.stu.name}` : '';
+    $('#stu-pick').innerHTML = S.stu ? '' : list.slice(0, 20).map(s =>
+      `<button type="button" data-id="${s.id}">${s.no}. ${s.name}</button>`).join('');
+    $('#btn-start').disabled = !S.stu;
+  }
+  $('#inp-stu-search').addEventListener('input', renderPick);
+  $('#stu-pick').addEventListener('click', e => {
+    const id = e.target.closest('[data-id]')?.dataset.id;
+    if (!id) return;
+    const s = DEMO.students.find(x => x.id === id);
+    $('#inp-stu-search').value = String(s.no);
+    renderPick();
+  });
+
+  function setStep(ok) {
+    $('#inp-stu-search').disabled = !ok;
+    if (!ok) { $('#stu-pick').innerHTML = ''; $('#stu-selected').textContent = ''; $('#btn-start').disabled = true; }
+  }
+
+  // ---------- เปิดร้าน (ระยะนี้แค่แจ้งเตือน ยังไม่เข้าเกม) ----------
+  $('#btn-start').addEventListener('click', () => {
+    if (!S.stu) return;
+    msg(`พร้อมแล้ว ${S.stu.name} (หน้าเกมจะมาในขั้นถัดไป)`);
+  });
+
+  $('#btn-teacher').addEventListener('click', () => msg('ส่วนครูจะเชื่อม Firebase ในขั้นถัดไป'));
 </script>
 </body>
 </html>
